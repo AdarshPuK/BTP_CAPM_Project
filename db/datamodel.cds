@@ -1,11 +1,12 @@
 namespace adarsh.db;
+
 using { cuid, managed, temporal, Currency } from '@sap/cds/common';
 using { adarsh.common } from './commons';
 
 context master {
     
     entity businesspartner {
-        key NODE_KEY: common.Guid;
+        key NODE_KEY: common.Guid @(title : '{i18n>PARTNER_KEY}');
         BP_ROLE: String(2);
         EMAIL_ADDRESS: String(105);
         PHONE_NUMBER: String(32);
@@ -22,8 +23,8 @@ context master {
         POSTAL_CODE: String(8);
         STREET: String(44);
         BUILDING: String(128);
-        COUNTRY: String(44);
-        ADDRESS_TYPE: String(44)@(title : '{i18n>COUNTRY}');
+        COUNTRY: String(44) @(title : '{i18n>COUNTRY}');
+        ADDRESS_TYPE: String(44);
         VAL_START_DATE: Date;
         VAL_END_DATE: Date;
         LATITUDE: Decimal;
@@ -36,7 +37,7 @@ context master {
         key NODE_KEY: common.Guid @(title : '{i18n>PRODUCT_KEY}');
         PRODUCT_ID: String(28) @(title : '{i18n>PROD_ID}');
         TYPE_CODE: String(2);
-        CATEGORY: String(32)@(title : '{i18n>CATEGORY}');
+        CATEGORY: String(32) @(title : '{i18n>CATEGORY}');
         DESCRIPTION: localized String(255);
         SUPPLIER_GUID: Association to master.businesspartner;
         TAX_TARIF_CODE: Integer;
@@ -64,25 +65,26 @@ context master {
         Currency: Currency;
         salaryAmount: common.AmountT;
         accountNumber: String(16);
-        bankId: String(8);
+        bankId: String(40);
         bankName: String(64);
     }
 }
 
 context transaction {
-    entity purchaseorder: common.Amount,cuid{
-        // key NODE_KEY: common.Guid @(title : '{i18n>PO_KEY}');
+    entity purchaseorder: common.Amount, cuid{
+        //key NODE_KEY: common.Guid @(title : '{i18n>PO_KEY}');
         PO_ID: String(40) @(title : '{i18n>PO_ID}');
-        PARTNER_GUID: Association to master.businesspartner @(title : '{i18n>PARTNER_KEY}');
-        LIFECYCLE_STATUS: String(1)@(title : '{i18n>STATUS}');
-        OVERALL_STATUS: String(1)@(title : '{i18n>STATUS}');
-        Items: Association to many poitems on Items.PARENT_KEY = $self;
+        PARTNER_GUID: Association to master.businesspartner@(title : '{i18n>PARTNER_KEY}');
+        LIFECYCLE_STATUS: String(1) @(title : '{i18n>STATUS}');
+        OVERALL_STATUS: String(1) @(title : '{i18n>STATUS}');
+        Items: Composition of many poitems on Items.PARENT_KEY = $self;
     }
 
-    entity poitems: common.Amount,cuid{
-        // key NODE_KEY: common.Guid @(title : '{i18n>PO_ITEM_KEY}');
+    entity poitems: common.Amount, cuid{
+        //key NODE_KEY: common.Guid @(title : '{i18n>PO_ITEM_KEY}');
         PARENT_KEY: Association to purchaseorder;
         PO_ITEM_POS: Integer @(title : '{i18n>ITEM_POS}');
         PRODUCT_GUID: Association to master.product @(title : '{i18n>PRODUCT_KEY}');
     }
 }
+

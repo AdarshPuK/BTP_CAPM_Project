@@ -8,7 +8,7 @@ sap.ui.define(['sap/fe/test/ObjectPage'], function(ObjectPage) {
 
     return new ObjectPage(
         {
-            appId: 'hpe.ad.managepo',
+            appId: 'hpe.ab.managepo',
             componentId: 'POsObjectPage',
             contextPath: '/POs'
         },

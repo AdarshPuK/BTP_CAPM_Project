@@ -3,7 +3,7 @@ sap.ui.define(
     function (Component) {
         "use strict";
 
-        return Component.extend("hpe.ad.managepo.Component", {
+        return Component.extend("hpe.ab.managepo.Component", {
             metadata: {
                 manifest: "json"
             }

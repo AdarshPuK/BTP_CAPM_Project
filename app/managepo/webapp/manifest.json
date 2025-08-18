@@ -1,7 +1,7 @@
 {
-  "_version": "1.76.0",
+  "_version": "1.65.0",
   "sap.app": {
-    "id": "hpe.ad.managepo",
+    "id": "hpe.ab.managepo",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
@@ -12,8 +12,8 @@
     "resources": "resources.json",
     "sourceTemplate": {
       "id": "@sap/generator-fiori:lrop",
-      "version": "1.18.5",
-      "toolsId": "dffcabdb-973f-4824-8b70-3ee25a32f8e0"
+      "version": "1.17.3",
+      "toolsId": "2e7054a4-c67a-4fe8-8b53-26bc6250a127"
     },
     "dataSources": {
       "mainService": {
@@ -45,7 +45,7 @@
   "sap.ui5": {
     "flexEnabled": true,
     "dependencies": {
-      "minUI5Version": "1.139.0",
+      "minUI5Version": "1.134.1",
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
@@ -60,7 +60,7 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "hpe.ad.managepo.i18n.i18n"
+          "bundleName": "hpe.ab.managepo.i18n.i18n"
         }
       },
       "": {

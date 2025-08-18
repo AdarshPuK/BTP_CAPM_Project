@@ -1,16 +1,16 @@
 sap.ui.require(
     [
         'sap/fe/test/JourneyRunner',
-        'hpe/ad/managepo/test/integration/FirstJourney',
-		'hpe/ad/managepo/test/integration/pages/POsList',
-		'hpe/ad/managepo/test/integration/pages/POsObjectPage',
-		'hpe/ad/managepo/test/integration/pages/POItemsObjectPage'
+        'hpe/ab/managepo/test/integration/FirstJourney',
+		'hpe/ab/managepo/test/integration/pages/POsList',
+		'hpe/ab/managepo/test/integration/pages/POsObjectPage',
+		'hpe/ab/managepo/test/integration/pages/POItemsObjectPage'
     ],
     function(JourneyRunner, opaJourney, POsList, POsObjectPage, POItemsObjectPage) {
         'use strict';
         var JourneyRunner = new JourneyRunner({
             // start index.html in web folder
-            launchUrl: sap.ui.require.toUrl('hpe/ad/managepo') + '/index.html'
+            launchUrl: sap.ui.require.toUrl('hpe/ab/managepo') + '/index.html'
         });
 
        
